@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D stress and strain rosette analyser</title>
+<style>
+:root{--bg:#eef2f4;--card:#fff;--ink:#17242d;--line:#9aabb6;--n:#1667a8;--s:#c2412d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101a21;--card:#19262f;--ink:#e3ecf1;--line:#5d727f;--n:#62b0ee;--s:#ff8a73}}
+body{margin:0 auto;max-width:1000px;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+section{background:var(--card);padding:16px;margin:16px 0;border-top:3px solid var(--n)}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row>*{flex:1 1 300px;min-width:0}
+label{display:inline-block;margin:0 10px 8px 0}input,select{font:inherit;width:7em}input[type=range]{width:100%}
+svg{width:100%;height:auto;touch-action:none;fill:var(--ink);font-size:12px}
+td{padding:2px 14px 2px 0;border-bottom:1px solid var(--line)}
+</style></head><body>
+<h1>2D stress and strain rosette analyser</h1>
+<section><h2>Plane stress</h2>
+<label>σx (MPa) <input id="sx" type="number" value="80" step="any"></label>
+<label>σy (MPa) <input id="sy" type="number" value="20" step="any"></label>
+<label>τxy (MPa) <input id="txy" type="number" value="40" step="any"></label>
+<label>θ (°) <input id="th" type="number" value="30" step="any"></label>
+<input id="slide" type="range" min="-180" max="180" value="30" aria-label="Plane angle">
+<p>Tension is positive. Positive τxy acts in +y on the +x face. θ is measured CCW from +x to the plane’s outward normal n; t is 90° CCW from n. Drag on the circle to change θ.</p>
+<div class="row"><svg id="mohr" viewBox="0 0 400 400" role="img" aria-label="Mohr circle for stress"></svg>
+<svg id="elem" viewBox="0 0 400 400" role="img" aria-label="Rotated stress element"></svg></div>
+<table id="out"></table></section>
+<section><h2>Strain rosette</h2>
+<label>Type <select id="type"><option value="rect">0°, 45°, 90°</option><option value="delta">0°, 60°, 120°</option></select></label>
+<label>εa (µε) <input id="a" type="number" value="500" step="any"></label>
+<label>εb (µε) <input id="b" type="number" value="400" step="any"></label>
+<label>εc (µε) <input id="c" type="number" value="-100" step="any"></label>
+<label>E (GPa) <input id="E" type="number" value="200" step="any"></label>
+<label>ν <input id="nu" type="number" value="0.3" step="0.01"></label>
+<p>Gauge a lies along +x; b and c are CCW from it. Extension is positive. Positive γxy reduces the angle between the +x and +y axes. Isotropic, linear elastic, plane stress (σz = 0). Transverse sensitivity and temperature effects are not corrected.</p>
+<div class="row"><table id="rout"></table><svg id="smohr" viewBox="0 0 400 400" role="img" aria-label="Mohr circle for strain"></svg></div></section>
+<script src="analysis.js"></script><script src="app.js"></script>
+</body></html>
